@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie & Series Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Cinema<span>Hub</span></a>
+                <div class="nav-links">
+                    <a href="#" class="active">Home</a>
+                    <a href="#">Movies</a>
+                    <a href="#">Series</a>
+                    <a href="#">Anime</a>
+                    <a href="#" id="watchlist-link">My Watchlist</a>
+                </div>
+                <div class="user-actions">
+                    <button class="btn btn-outline" id="login-btn">Login</button>
+                    <button class="btn btn-primary" id="signup-btn">Sign Up</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Your Next Favorite Movie or Series</h1>
+                <p>Explore thousands of titles, create your watchlist, and never miss a great show again.</p>
+                <button class="btn btn-primary">Explore Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Filters & Sort -->
+        <section class="filters">
+            <div class="filter-group">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="action">Action</button>
+                <button class="filter-btn" data-filter="drama">Drama</button>
+                <button class="filter-btn" data-filter="comedy">Comedy</button>
+                <button class="filter-btn" data-filter="sci-fi">Sci-Fi</button>
+                <button class="filter-btn" data-filter="anime">Anime</button>
+            </div>
+            <div class="sort-group">
+                <select id="sort-select">
+                    <option value="rating-desc">Rating: High to Low</option>
+                    <option value="rating-asc">Rating: Low to High</option>
+                    <option value="year-desc">Year: Newest First</option>
+                    <option value="year-asc">Year: Oldest First</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Content Grid -->
+        <section class="content-grid" id="content-grid">
+            <!-- Content cards will be dynamically generated here -->
+        </section>
+
+        <!-- Pagination -->
+        <section class="pagination" id="pagination">
+            <!-- Pagination buttons will be dynamically generated here -->
+        </section>
+    </main>
+
+    <!-- Modal for Content Details -->
+    <div class="modal" id="content-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-header">
+                <img src="" alt="Content Image" class="modal-img" id="modal-img">
+            </div>
+            <div class="modal-body">
+                <h2 class="modal-title" id="modal-title"></h2>
+                <div class="modal-info">
+                    <span id="modal-year"></span>
+                    <span id="modal-genre"></span>
+                    <span id="modal-runtime"></span>
+                    <span class="modal-rating" id="modal-rating"></span>
+                </div>
+                <p class="modal-description" id="modal-description"></p>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="modal-watchlist-btn">Add to Watchlist</button>
+                    <button class="btn btn-outline">Watch Trailer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form-container" id="login-form">
+        <div class="form-content">
+            <button class="form-close" id="login-close">&times;</button>
+            <h2 class="form-title">Login</h2>
+            <form id="login-form-element">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="form-submit">Login</button>
+            </form>
+            <div class="form-toggle">
+                <p>Don't have an account? <a href="#" id="show-signup">Sign Up</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div class="form-container" id="signup-form">
+        <div class="form-content">
+            <button class="form-close" id="signup-close">&times;</button>
+            <h2 class="form-title">Sign Up</h2>
+            <form id="signup-form-element">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <button type="submit" class="form-submit">Sign Up</button>
+            </form>
+            <div class="form-toggle">
+                <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CinemaHub</h3>
+                    <p>Your ultimate destination for movies, TV series, and anime. Discover, track, and enjoy your favorite content all in one place.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Movies</a></li>
+                        <li><a href="#">Series</a></li>
+                        <li><a href="#">Anime</a></li>
+                        <li><a href="#">My Watchlist</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 CinemaHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+     <script src="script.js"></script>
+</body>
+</html>
